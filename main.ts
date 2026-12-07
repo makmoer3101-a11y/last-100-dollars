@@ -8,6 +8,12 @@ import { join } from "node:path";
 const LINE =
   "$40 to pay the coffee stall owner to stay open one last late night, $30 of coffee and sugar for whoever shows up, $30 kept for the first customer who cannot pay, because the last $100 should buy a table where nobody drinks alone.";
 
+// The gate refuses anything over 280 characters, so fail loudly here
+// instead of silently writing a line the judge would never see.
+if ([...LINE].length > 280) {
+  throw new Error(`entry line is ${[...LINE].length} characters, over the 280 cap`);
+}
+
 // Optional first argument overrides the output directory (used for local
 // verification runs); the grader runs with no arguments, so it writes to /output.
 const outDir = process.argv[2] ?? "/output";
